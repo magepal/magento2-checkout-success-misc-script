@@ -22,7 +22,7 @@
         "magepal/magento2-preview-checkout-success-page":"Preview checkout success page from admin"
     },
     "type": "magento2-module",
-    "version": "1.2.6",
+    "version": "1.2.7",
     "license": [
         "proprietary"
     ],

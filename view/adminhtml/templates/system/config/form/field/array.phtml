@@ -6,7 +6,8 @@
  */
 
 /**
- * @var $block MagePal\CheckoutSuccessMiscScript\Block\Adminhtml\System\Config\Form\Field\MiscScript
+ * @var MagePal\CheckoutSuccessMiscScript\Block\Adminhtml\System\Config\Form\Field\MiscScript $block
+ * @var Magento\Framework\Escaper $escaper
  */
 ?>
 
@@ -15,38 +16,38 @@ $_htmlId = $block->getHtmlId() ? $block->getHtmlId() : '_' . uniqid();
 $_colspan = $block->isAddAfter() ? 2 : 1;
 ?>
 
-<div class="design_theme_ua_regexp" id="grid<?= $block->escapeHtmlAttr($_htmlId) ?>">
+<div class="design_theme_ua_regexp" id="grid<?= $escaper->escapeHtmlAttr($_htmlId) ?>">
     <div class="admin__control-table-wrapper">
-        <table class="admin__control-table" id="<?= $block->escapeHtmlAttr($block->getElement()->getId()) ?>">
+        <table class="admin__control-table" id="<?= $escaper->escapeHtmlAttr($block->getElement()->getId()) ?>">
             <thead>
                 <tr>
                     <?php foreach ($block->getColumns() as $columnName => $column) : ?>
                         <?php if ($column['type'] != 'textarea') :?>
-                        <th><?= $block->escapeHtml($column['label']) ?></th>
+                        <th><?= $escaper->escapeHtml($column['label']) ?></th>
                         <?php endif; ?>
                     <?php endforeach;?>
-                    <th class="col-actions" colspan="<?= $block->escapeHtmlAttr($_colspan) ?>">
-                        <?= $block->escapeHtml(__('Action')); ?>
+                    <th class="col-actions" colspan="<?= $escaper->escapeHtmlAttr($_colspan) ?>">
+                        <?= $escaper->escapeHtml(__('Action')); ?>
                     </th>
                 </tr>
             </thead>
             <tfoot>
                 <tr>
                     <td colspan="<?= count($block->getColumns())+$_colspan ?>" class="col-actions-add">
-                        <button id="addToEndBtn<?= $block->escapeHtmlAttr($_htmlId) ?>"
+                        <button id="addToEndBtn<?= $escaper->escapeHtmlAttr($_htmlId) ?>"
                                 class="action-add"
-                                title="<?= $block->escapeHtmlAttr(__('Add')) ?>"
+                                title="<?= $escaper->escapeHtmlAttr(__('Add')) ?>"
                                 type="button">
-                            <span><?= $block->escapeHtml($block->getAddButtonLabel()) ?></span>
+                            <span><?= $escaper->escapeHtml($block->getAddButtonLabel()) ?></span>
                         </button>
                     </td>
                 </tr>
             </tfoot>
-            <tbody id="addRow<?= $block->escapeHtmlAttr($_htmlId) ?>"></tbody>
+            <tbody id="addRow<?= $escaper->escapeHtmlAttr($_htmlId) ?>"></tbody>
         </table>
     </div>
     <input type="hidden"
-           name="<?= $block->escapeHtmlAttr($block->getElement()->getName()) ?>[__empty]"
+           name="<?= $escaper->escapeHtmlAttr($block->getElement()->getName()) ?>[__empty]"
            value="" />
 
     <script>
@@ -70,10 +71,10 @@ $_colspan = $block->isAddAfter() ? 2 : 1;
                         <?php endforeach; ?>
 
                         <?php if ($block->isAddAfter()) : ?>
-                                + '<td><button class="action-add" type="button" id="addAfterBtn<%- _id %>"><span><?= $block->escapeHtml(__('Add after')) ?><\/span><\/button><\/td>'
+                                + '<td><button class="action-add" type="button" id="addAfterBtn<%- _id %>"><span><?= $escaper->escapeHtml(__('Add after')) ?><\/span><\/button><\/td>'
                         <?php endif; ?>
 
-                                + '<td class="col-actions"><button onclick="arrayRow<?= /* @noEscape */ $_htmlId ?>.del(\'<%- _id %>\')" class="action-delete" type="button"><span><?= $block->escapeHtml(__('Delete')) ?><\/span><\/button><\/td>'
+                                + '<td class="col-actions"><button onclick="arrayRow<?= /* @noEscape */ $_htmlId ?>.del(\'<%- _id %>\')" class="action-delete" type="button"><span><?= $escaper->escapeHtml(__('Delete')) ?><\/span><\/button><\/td>'
                                 +'<\/tr>'
 
                         <?php foreach ($block->getColumns() as $columnName => $column) : ?>
